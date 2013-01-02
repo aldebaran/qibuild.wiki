@@ -455,3 +455,67 @@ It would be nice to be able to run `qibuild configure`` next to a
 `qiproject.xml` without having to create a worktree in the parent directory.
 
 When your project is standalone this just does not make sense
+
+Rewrite Qt handling
+--------------------
+
+Right now using qt from qibuild is not obvious
+
+The problems is that the code was written by making the assumption that qt was a package in a toolchain.
+
+This is often not the case, especially when:
+
+  * using qt from the system  (`apt-get install qt4-dev qt4-dev-tools`)
+  * using qt from the qt SDK
+
+Also, right now you have to do something like:
+```
+qi_add_optional_package(QT)
+
+if(WITH_QT)
+
+   include(qibuild/modules/qttools) 
+
+   qt4_moc_cpp(...)
+
+endif()
+```
+
+It would be nice if: macros were always defined when qt is found
+
+Also, now that qt5 is out, the modules should really be named `qt4_qtcore`, `qt4_qtgui` and so on 
+
+
+Make it easier to use 3rd party cmake module
+----------------------------------------------
+
+
+Say you find a `foo-config.cmake` somewhere... If you try to do:
+
+```
+find_package(FOO)
+
+qi_create_bin(bar)
+
+qi_use_lib(bar FOO)
+```
+
+This may or may not work: it depends of what the `foo-config.cmake` does:
+`qi_use_lib` , `qi_stage_lib` expects some variables (`FOO_INCLUDE_DIRS`, `FOO_LIBRARIES`) to be
+in the cache
+
+It may be cleaner to add a `qi_export` function:
+
+```
+find_package(FOO)
+qi_export(foo) 
+# works out of the box if foo follows CMake conventions
+
+
+qi_export(foo
+  LIBRARIES ${FOO_LIBRARY}
+)
+# can specify alternative variable names
+
+```
+
