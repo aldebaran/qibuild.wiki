@@ -519,3 +519,11 @@ qi_export(foo
 
 ```
 
+
+Run `qibuild configure`, `qibuild make` in parallel
+-----------------------------------------------------
+
+FIXME: explain why this is a bad idea ....
+
+
+
