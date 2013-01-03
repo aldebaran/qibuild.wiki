@@ -523,7 +523,17 @@ qi_export(foo
 Run `qibuild configure`, `qibuild make` in parallel
 -----------------------------------------------------
 
-FIXME: explain why this is a bad idea ....
+This is in fact a bad idea for several reasons. Mostly because
+there are easier and more effective ways to improve qibuild's performance:
 
+* `qibuild configure` is slow because qibuild's cmake layer is slow. The bottleneck is 
+  `qi_use_lib`, so it's not a trivial fix ...
 
+* `qibuild configure` should be able to NOT re-run `cmake` if a dependency has not changed, or 
+   at least not remove the cache ...
 
+* I have no proof for this, but running several `qibuild make` in parallel, is probably slower
+  than running `qibuld make -j8` for each depency in order
+
+* qibuild source code is not designed to be use in a concurrent manner, (lots of functions are not
+  thread-safe, or not re-entrant)
