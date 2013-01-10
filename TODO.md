@@ -456,6 +456,43 @@ It would be nice to be able to run `qibuild configure`` next to a
 
 When your project is standalone this just does not make sense
 
+Do not use .ini files for persistent qitoolchain storage
+---------------------------------------------------------
+
+
+* Add a local feed
+
+```
+<toolchain name="linux64" />
+  <feed name="linux64" url="ftp://kiwi/feeds/linux64.xml" />
+
+  <packages>
+    <package name="boost" version="1.48" />
+    <package name="libevent" version="2.0" />
+  </packages>
+
+  <user>
+    <added>
+      <package name="foo" />
+    </added>
+    <removed>
+      <package name="qt" />
+    </removed>
+  </user>
+</toolchain>
+```
+
+* No need to store path, deduced with ``.local/share/qi/toolchains/<name>/<package>-<version>``
+
+Add metadata in qitoolchain packages
+-------------------------------------
+
+At least
+
+ * name
+ * host  (or target when cross-compiling)
+
+
 Rewrite Qt handling
 --------------------
 
@@ -474,7 +511,7 @@ qi_add_optional_package(QT)
 
 if(WITH_QT)
 
-   include(qibuild/modules/qttools) 
+   include(qibuild/modules/qttools)
 
    qt4_moc_cpp(...)
 
@@ -483,7 +520,7 @@ endif()
 
 It would be nice if: macros were always defined when qt is found
 
-Also, now that qt5 is out, the modules should really be named `qt4_qtcore`, `qt4_qtgui` and so on 
+Also, now that qt5 is out, the modules should really be named `qt4_qtcore`, `qt4_qtgui` and so on
 
 
 Make it easier to use 3rd party cmake module
@@ -508,7 +545,7 @@ It may be cleaner to add a `qi_export` function:
 
 ```
 find_package(FOO)
-qi_export(foo) 
+qi_export(foo)
 # works out of the box if foo follows CMake conventions
 
 
@@ -526,10 +563,10 @@ Run `qibuild configure`, `qibuild make` in parallel
 This is in fact a bad idea for several reasons. Mostly because
 there are easier and more effective ways to improve qibuild's performance:
 
-* `qibuild configure` is slow because qibuild's cmake layer is slow. The bottleneck is 
+* `qibuild configure` is slow because qibuild's cmake layer is slow. The bottleneck is
   `qi_use_lib`, so it's not a trivial fix ...
 
-* `qibuild configure` should be able to NOT re-run `cmake` if a dependency has not changed, or 
+* `qibuild configure` should be able to NOT re-run `cmake` if a dependency has not changed, or
    at least not remove the cache ...
 
 * I have no proof for this, but running several `qibuild make` in parallel, is probably slower
