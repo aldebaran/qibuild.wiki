@@ -1,5 +1,7 @@
 Welcome to the qibuild wiki!
 
-Right now the only thing you'll find here is a [TODO](https://github.com/aldebaran/qibuild/wiki/TODO)
+Nothing to see here yet.
 
-It is used so you can see what big refactorings are in progress or planned
+We used to keep a TODO here but it can now be found in the documentation:
+
+https://community.aldebaran-robotics.com/doc/qibuild/hacking/contrib/todo.html
